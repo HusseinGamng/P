@@ -259,7 +259,13 @@
         <a class="btn" href="https://instagram.com/XPSP54" target="_blank"><span class="icon"><img src="icons/instagram.png"></span> </a>
         <a class="btn" href="https://www.facebook.com/share/1JQFJiBscM/" target="_blank"><span class="icon"><img src="icons/facebook.png"></span> </a>
         <a class="btn" href="https://www.tiktok.com/@hps5ps4?_r=1&_t=ZS-928D5FlHdo1" target="_blank"><span class="icon"><img src="icons/tiktok.png"></span> </a>
-        <a class="btn" href="https://t.me/HusseinGamng" target="_blank"><span class="icon"><img src="icons/telegram.png"></span> </a>
+        <div class="btn btn-menu" id="telegramMenu">
+          <span class="icon"><img src="icons/telegram.png"></span>
+          <div class="dropdown" style="z-index: 10;">
+            <a href="https://t.me/ps5p4" target="_blank">PS4</a>
+            <a href="https://t.me/ps50ps4" target="_blank">PS5</a>
+          </div>
+        </div>
       </div>
      <div class="veil"></div>
      <div class="veil"></div> 
@@ -294,6 +300,15 @@
     });
     document.addEventListener('click', (e) => {
       if (!menu.contains(e.target)) toggleMenu(false);
+    });
+
+    const telegramMenu = document.getElementById('telegramMenu');
+    telegramMenu.addEventListener('click', (e) => {
+      if (e.target.tagName.toLowerCase() === 'a') return;
+      telegramMenu.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!telegramMenu.contains(e.target)) telegramMenu.classList.toggle('open', false);
     });
 
     // زر رجوع للأعلى
